@@ -1,9 +1,11 @@
 <?php
-// Paramètres WampServer par défaut : modifiez si besoin.
-const DB_HOST = '127.0.0.1';
-const DB_NAME = 'f1';
-const DB_USER = 'root';
-const DB_PASS = '';
+$f = __DIR__ . '/db.local.php';
+$cfg = is_file($f) ? require $f : ['host' => '127.0.0.1', 'name' => 'f1', 'user' => 'root', 'pass' => ''];
+
+define('DB_HOST', $cfg['host']);
+define('DB_NAME', $cfg['name']);
+define('DB_USER', $cfg['user']);
+define('DB_PASS', $cfg['pass']);
 
 function db(): PDO {
     static $pdo = null;

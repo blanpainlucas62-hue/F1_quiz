@@ -4,10 +4,8 @@
 // question_driver_nationality / reponse_driver_nationality.
 header('Content-Type: application/json; charset=utf-8');
 
-$host = '127.0.0.1';
-$dbname = 'f1';
-$user = 'root';
-$pass = ''; // Mets ton mot de passe si tu en as un
+require_once __DIR__ . '/../config/config.php';
+$pdo = db();
 
 const NB_QUESTIONS = 5;
 const MIN_DEPARTS = 10; // on ne pose que sur des pilotes ayant disputé au moins 10 courses (pas d'inconnus)

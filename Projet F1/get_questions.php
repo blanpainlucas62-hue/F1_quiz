@@ -1,10 +1,8 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
 
-$host = '127.0.0.1';
-$dbname = 'f1';
-$user = 'root';
-$pass = ''; // Mets ton mot de passe si tu en as un
+require_once __DIR__ . '/../config/config.php';
+$pdo = db();
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $user, $pass, [
